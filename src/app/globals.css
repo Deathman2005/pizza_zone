@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+:root {
+  --background: #1E2A38;      /* Brand Dark Navy */
+  --foreground: #F8F4EC;      /* Brand Cream White */
+  
+  --brand-navy: #1E2A38;
+  --brand-red: #C0392B;
+  --brand-cream: #F8F4EC;
+  --brand-yellow: #F4B400;
+  --brand-navy-light: #253344;
+  --brand-navy-dark: #121A23;
+  --glass-bg: rgba(30, 42, 56, 0.7);
+  --glass-border: rgba(248, 244, 236, 0.1);
+  --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+:root.light {
+  --background: #F8F4EC;      /* Brand Cream White */
+  --foreground: #1E2A38;      /* Brand Dark Navy */
+  
+  --brand-navy: #F8F4EC;
+  --brand-red: #C0392B;
+  --brand-cream: #1E2A38;
+  --brand-yellow: #E69D00;
+  --brand-navy-light: #EFEAE0;
+  --brand-navy-dark: #FFFFFF;
+  --glass-bg: rgba(248, 244, 236, 0.75);
+  --glass-border: rgba(30, 42, 56, 0.1);
+  --card-shadow: 0 8px 32px 0 rgba(30, 42, 56, 0.08);
+}
+
+@theme {
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-red: var(--brand-red);
+  --color-brand-cream: var(--brand-cream);
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-navy-light: var(--brand-navy-light);
+  --color-brand-navy-dark: var(--brand-navy-dark);
+  
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-inter), sans-serif;
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  transition: background-color 0.4s ease, color 0.4s ease;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism helpers */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--card-shadow);
+}
+
+.glass-navbar {
+  background: rgba(30, 42, 56, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(248, 244, 236, 0.08);
+}
+
+.light .glass-navbar {
+  background: rgba(248, 244, 236, 0.85);
+  border-bottom: 1px solid rgba(30, 42, 56, 0.08);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--brand-navy-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand-red);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a93226;
+}
+
+/* Scroll Snap for Horizontal Sliders */
+.scroll-snap-x {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scroll-snap-align-center {
+  scroll-snap-align: center;
+}
+
+/* Premium Animations */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes spin-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.95; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 25s linear infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 3s ease-in-out infinite;
+}
+
+/* Custom Text Gradient */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #F4B400 0%, #FFA000 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-red {
+  background: linear-gradient(135deg, #C0392B 0%, #E74C3C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
